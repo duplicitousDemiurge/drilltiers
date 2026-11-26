@@ -118,6 +118,7 @@ if data.raw["mining-drill"]["seafloor-drill"] then
     wetworks2.minable.result = "DTseafloor-heavy-drill"
     wetworks2.collision_mask = {layers = {ground_tile=true,object = true}}
     wetworks2.fast_replaceable_group = "DT-seafloor-drills"
+    wetworks2.PlanetsLib_do_not_generate_variants = true
     data:extend({wetworks2})
 
     table.insert(data.raw.technology["DTheavy-drilling"].effects,
@@ -157,6 +158,7 @@ if data.raw["mining-drill"]["seafloor-drill"] then
     wetworks3.icon = path.."/graphics/icon/dredgeworks/electric-mining-drill3.png"
     wetworks3.collision_mask = {layers = {ground_tile=true,object = true}}
     wetworks3.fast_replaceable_group = "DT-seafloor-drills"
+    wetworks3.PlanetsLib_do_not_generate_variants = true
     data:extend({wetworks3})
 
     table.insert(data.raw.technology["DTimpact-boring"].effects,
@@ -196,6 +198,7 @@ if mods["space-age"] and data.raw["mining-drill"]["seafloor-drill"] and data.raw
       wetworks4.collision_mask = {layers = {ground_tile=true,object = true}}
       wetworks4.fast_replaceable_group = "DT-seafloor-bigdrill"
       if settings.startup["DDuranium-variants"].value and settings.startup["uranium-big-drill"].value then wetworks4.next_upgrade = "DTseafloor-uranium-bigdrill" end
+      wetworks4.PlanetsLib_do_not_generate_variants = true
       data:extend({wetworks4})
 
     table.insert(data.raw.technology["big-mining-drill"].effects,
@@ -239,6 +242,7 @@ if settings.startup["DDuranium-variants"].value then
             radworks1.icon = path.."/graphics/icon/dredgeworks/electric-mining-drill1-uranium.png"
             radworks1.collision_mask = {layers = {ground_tile=true,object = true}}
             radworks1.fast_replaceable_group = "DT-seafloor-drills"
+            radworks1.PlanetsLib_do_not_generate_variants = true
             data:extend({radworks1})
 
     table.insert(data.raw.technology["DTuranium-cladding"].effects,
@@ -278,6 +282,7 @@ if settings.startup["DDuranium-variants"].value then
         radworks2.minable.result = "DTseafloor-uranium-heavy-drill"
         radworks2.collision_mask = {layers = {ground_tile=true,object = true}}
         radworks2.fast_replaceable_group = "DT-seafloor-drills"
+        radworks2.PlanetsLib_do_not_generate_variants = true
         data:extend({radworks2})
 
     table.insert(data.raw.technology["DTuranium-cladding"].effects,
@@ -316,6 +321,7 @@ if settings.startup["DDuranium-variants"].value then
         radworks3.icon = path.."/graphics/icon/dredgeworks/electric-mining-drill3-uranium.png"
         radworks3.collision_mask = {layers = {ground_tile=true,object = true}}
         radworks3.fast_replaceable_group = "DT-seafloor-drills"
+        radworks3.PlanetsLib_do_not_generate_variants = true
         data:extend({radworks3})
 
     table.insert(data.raw.technology["DTuranium-cladding"].effects,
@@ -354,6 +360,7 @@ if settings.startup["DDuranium-variants"].value then
         radworks4.icon = path.."/graphics/icon/dredgeworks/big-mining-drill-uranium.png"
         radworks4.collision_mask = {layers = {ground_tile=true,object = true}}
         radworks4.fast_replaceable_group = "DT-seafloor-bigdrill"
+        radworks4.PlanetsLib_do_not_generate_variants = true
         data:extend({radworks4})
 
     table.insert(data.raw.technology["DTuranium-cladding"].effects,
