@@ -59,7 +59,7 @@ data:extend({
         {
 
         },
-        prerequisites = {"uranium-processing", "mining-productivity-3"},
+        prerequisites = {"uranium-processing", "mining-productivity-2"},
         unit =
         {
             count = 700,

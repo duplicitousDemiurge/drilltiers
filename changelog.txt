@@ -1,3 +1,8 @@
+Version: 1.0.9
+Date: 2026.12.5
+bugfixes:
+  - Uranium Cladding previously targeted Mining Productivity 3 as a prerequisite. I was off one level by where this transitioned to an infinite technology, and as such the prerequisite can never actually be researched. Prerequisite now targets Mining Productivity 2 and unlocks as expected.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 Version: 1.0.8
 Date: 2026.11.26
 bugfixes:
