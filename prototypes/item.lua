@@ -85,7 +85,7 @@ if settings.startup["DDuranium-variants"].value and settings.startup["uranium-dr
     }
 })
 end
-if settings.startup["DDuranium-variants"].value and settings.startup["uranium-big-drill"].value then
+if mods["space-age"] and settings.startup["DDuranium-variants"].value and settings.startup["uranium-big-drill"].value then
     data:extend({
     {
         type = "item",

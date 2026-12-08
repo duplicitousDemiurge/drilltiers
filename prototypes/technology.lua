@@ -93,6 +93,6 @@ if technomagic and settings.startup["uranium-drill-3"].value then
     table.insert(technomagic.effects, {type = "unlock-recipe", recipe = "DTuranium-impact-borer"})
 end
 
-if technomagic and settings.startup["uranium-big-drill"].value then
+if mods["space-age"] and technomagic and settings.startup["uranium-big-drill"].value then
     table.insert(technomagic.effects, {type = "unlock-recipe", recipe = "DTuranium-big-mining-drill"})
 end

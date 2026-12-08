@@ -68,7 +68,7 @@ if settings.startup["DDuranium-variants"].value and settings.startup["uranium-bu
 })
 end
 	--Big drill corpse--
-if settings.startup["DDuranium-variants"].value and settings.startup["uranium-big-drill"].value then
+if mods["space-age"] and settings.startup["DDuranium-variants"].value and settings.startup["uranium-big-drill"].value then
     data:extend({
     {
         type = "corpse",

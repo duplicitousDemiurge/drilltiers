@@ -1,25 +1,25 @@
 local path = "__drilltiers__"
-if mods["dredgeworks"] then require ("__drilltiers__.prototypes.dredgeworks") end
 
---Tweak the big drill, just a hair.--
-if data.raw["mining-drill"]["big-mining-drill"] then
-    local bigdrill = data.raw["mining-drill"]["big-mining-drill"]
-    bigdrill.module_slots = 5
-end
-if data.raw["recipe"]["big-mining-drill"] then
-    data.raw["recipe"]["big-mining-drill"].ingredients = {
-            {type = "item", name = "DTimpact-borer", amount = 1},
-            {type = "item", name = "advanced-circuit", amount = 10},
-            {type = "item", name = "electric-engine-unit", amount = 10},
-            {type = "item", name = "tungsten-carbide", amount = 20},
-            {type = "fluid", name = "molten-iron", amount = 200},
+if mods["dredgeworks"] then
+    if data.raw["recipe"]["seafloor-drill"] then
+    data.raw["recipe"]["seafloor-drill"].icon = path.."/graphics/icon/dredgeworks/electric-mining-drill1.png"
+
+    if settings.startup["DTmodified-seafloor"].value then
+        data.raw["recipe"]["seafloor-drill"].ingredients ={
+            {type = "item", name = "plastic-bar", amount = 6},
+            {type = "item", name = "electric-mining-drill", amount = 1},
+            {type = "item", name = "pipe", amount = 5},
+            {type = "item", name = "pump", amount = 1}
         }
+    end
 end
 
-if data.raw["technology"]["big-mining-drill"] then
-    data.raw["technology"]["big-mining-drill"].prerequisites = { "DTimpact-boring" }
-end
+    if data.raw["item"]["seafloor-drill"] then
+        data.raw["item"]["seafloor-drill"].icon = path.."/graphics/icon/dredgeworks/electric-mining-drill1.png"
+    end
 
-if settings.startup["DDuranium-variants"].value and settings.startup["uranium-big-drill"].value then
-    data.raw["mining-drill"]["big-mining-drill"].next_upgrade = "DTuranium-big-mining-drill"
+    if mods["recycler"] and data.raw["recipe"]["seafloor-drill"] then
+        local recycling = require("__recycler__.recycling")
+        recycling.generate_recycling_recipe(data.raw["recipe"]["seafloor-drill"])
+    end
 end

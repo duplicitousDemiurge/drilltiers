@@ -101,7 +101,7 @@ if data.raw["mining-drill"]["electric-mining-drill"] and settings.startup["DDura
     if settings.startup["uranium-drill-1"].value then
         local uranium_mk1 = table.deepcopy(data.raw["mining-drill"]["electric-mining-drill"])
         uranium_mk1.name = "DTuranium-continuous-surface-miner"
-        uranium_mk1.next_upgrade = "DTuranium-heavy-drill"
+        if settings.startup["DDuranium-variants"].value and settings.startup["uranium-drill-2"].value then uranium_mk1.next_upgrade = "DTuranium-heavy-drill" else uranium_mk1.next_upgrade = nil end
         uranium_mk1.minable.result = "DTuranium-continuous-surface-miner"
         uranium_mk1.corpse = "medium-remnants"
         uranium_mk1.mining_speed = 0.6
@@ -190,7 +190,7 @@ if data.raw["mining-drill"]["electric-mining-drill"] and settings.startup["DDura
     if settings.startup["uranium-drill-2"].value then
         local uranium_mk2 = table.deepcopy(data.raw["mining-drill"]["electric-mining-drill"])
         uranium_mk2.name = "DTuranium-heavy-drill"
-        uranium_mk2.next_upgrade = "DTuranium-impact-borer"
+        if settings.startup["DDuranium-variants"].value and settings.startup["uranium-drill-3"].value then uranium_mk2.next_upgrade = "DTuranium-impact-borer" else uranium_mk2.next_upgrade = nil end
         uranium_mk2.minable.result = "DTuranium-heavy-drill"
         uranium_mk2.graphics_set = table.deepcopy(doop.heavy_drill_graphics_set)
             local wv = uranium_mk2.graphics_set.working_visualisations[3]
@@ -242,18 +242,253 @@ if data.raw["mining-drill"]["electric-mining-drill"] and settings.startup["DDura
     end
 end
 
-    --Uranium Big Drill--
-if data.raw["mining-drill"]["big-mining-drill"] and settings.startup["DDuranium-variants"].value and settings.startup["uranium-big-drill"].value then
-    if settings.startup["uranium-big-drill"].value then
-        local uranium_bigdrill = table.deepcopy(data.raw["mining-drill"]["big-mining-drill"])
-        uranium_bigdrill.name = "DTuranium-big-mining-drill"
-        uranium_bigdrill.minable.result = "DTuranium-big-mining-drill"
-        uranium_bigdrill.corpse = "DTuranium-big-mining-drill-remnants"
-        uranium_bigdrill.resource_searching_radius = 7.49
-        uranium_bigdrill.mining_speed = 2.7
-        uranium_bigdrill.graphics_set = uranium_bigsprites(false)
-        uranium_bigdrill.wet_mining_graphics_set = uranium_bigsprites(true)
-        uranium_bigdrill.module_slots = 5
-        data:extend({uranium_bigdrill})
+if mods["space-age"] then
+        --Uranium Big Drill--
+    if data.raw["mining-drill"]["big-mining-drill"] and settings.startup["DDuranium-variants"].value and settings.startup["uranium-big-drill"].value then
+        if settings.startup["uranium-big-drill"].value then
+            local uranium_bigdrill = table.deepcopy(data.raw["mining-drill"]["big-mining-drill"])
+            uranium_bigdrill.name = "DTuranium-big-mining-drill"
+            uranium_bigdrill.minable.result = "DTuranium-big-mining-drill"
+            uranium_bigdrill.corpse = "DTuranium-big-mining-drill-remnants"
+            uranium_bigdrill.resource_searching_radius = 7.49
+            uranium_bigdrill.mining_speed = 2.7
+            uranium_bigdrill.graphics_set = uranium_bigsprites(false)
+            uranium_bigdrill.wet_mining_graphics_set = uranium_bigsprites(true)
+            uranium_bigdrill.module_slots = 5
+            data:extend({uranium_bigdrill})
+        end
+    end
+
+--Tweak big drill--
+
+    if data.raw["recipe"]["big-mining-drill"] then
+        data.raw["recipe"]["big-mining-drill"].ingredients = {
+                {type = "item", name = "DTimpact-borer", amount = 1},
+                {type = "item", name = "advanced-circuit", amount = 10},
+                {type = "item", name = "electric-engine-unit", amount = 10},
+                {type = "item", name = "tungsten-carbide", amount = 20},
+                {type = "fluid", name = "molten-iron", amount = 200},
+            }
+    end
+
+    if data.raw["mining-drill"]["big-mining-drill"] then
+        local bigdrill = data.raw["mining-drill"]["big-mining-drill"]
+        bigdrill.module_slots = 5
+    end
+
+    if data.raw["technology"]["big-mining-drill"] then
+        data.raw["technology"]["big-mining-drill"].prerequisites = { "DTimpact-boring" }
+    end
+
+    if settings.startup["DDuranium-variants"].value and settings.startup["uranium-big-drill"].value then
+        data.raw["mining-drill"]["big-mining-drill"].next_upgrade = "DTuranium-big-mining-drill"
+    end
+
+    --Big Drill Modified--
+    if settings.startup["big-drill-modified"].value then
+            if data.raw["recipe"]["big-mining-drill"] then
+            local recipe = data.raw["recipe"]["big-mining-drill"]
+            if recipe and recipe.ingredients then
+                for i, ingredient in pairs(recipe.ingredients) do
+                    if ingredient.name == "advanced-circuit" then
+                        recipe.ingredients[i] = {type = "item", name="processing-unit", amount=10}
+                        break
+                    end
+                end
+            end
+        end
+        if mods["bzcarbon"] and mods["space-age"] then
+            local recipe = data.raw["recipe"]["big-mining-drill"]
+            if recipe and recipe.ingredients then
+            table.insert(recipe.ingredients, {type="item", name="diamond", amount=10})
+            end
+        end
+        if mods ["bzzirconium"] and data.raw["item"]["cermet"] and mods["space-age"] then
+            local recipe = data.raw["recipe"]["big-mining-drill"]
+            if recipe and recipe.ingredients then
+            table.insert(recipe.ingredients, {type="item", name="cermet", amount=10})
+            end
+        end 
+    end
+end
+--Patches--
+
+if mods["bzzirconium"] and data.raw["item"]["cermet"] then
+    local recipe = data.raw["recipe"]["DTheavy-drill"]
+    if recipe and recipe.ingredients then
+        for i, ingredient in pairs(recipe.ingredients) do
+            if ingredient.name == "steel-plate" then
+                recipe.ingredients[i] = {type = "item", name="cermet", amount=2}
+                break
+            end
+        end
+    end
+ end
+if mods["bzzirconium"] and data.raw["item"]["cermet"] then
+    local recipe = data.raw["recipe"]["DTimpact-borer"]
+    if recipe and recipe.ingredients then
+        for i, ingredient in pairs(recipe.ingredients) do
+            if ingredient.name == "low-density-structure" then
+                recipe.ingredients[i] = {type = "item", name="cermet", amount=5}
+                break
+            end
+        end
+    end
+ end
+if mods["bztitanium"] then
+    local recipe = data.raw["recipe"]["DTimpact-borer"]
+    if recipe and recipe.ingredients then
+        for i, ingredient in pairs(recipe.ingredients) do
+            if ingredient.name == "electric-engine-unit" then
+                recipe.ingredients[i] = {type = "item", name="titanium-plate", amount=4}
+                break
+            end
+        end
+    end
+ end
+
+if mods["bzzirconium"] and data.raw["technology"]["cermet"] then
+    local tech = data.raw["technology"]["DTheavy-drilling"]
+    if tech and tech.prerequisites then
+        table.insert(tech.prerequisites, "cermet")
+    end
+end
+
+ --VortiK's Deep Core Mining--
+if mods["vtk-deep-core-mining"] and not (settings.startup["DDuranium-variants"].value and settings.startup["uranium-drill-2"].value) then
+    local recipe = data.raw["recipe"]["vtk-deepcore-mining-moho"]
+    if recipe and recipe.ingredients then
+        for i, ingredient in pairs(recipe.ingredients) do
+            if ingredient.name == "electric-mining-drill" then
+                recipe.ingredients[i] = {type="item", name="DTheavy-drill", amount=10}
+                break
+            end
+        end
+    end
+end
+if mods["vtk-deep-core-mining"] and settings.startup["DDuranium-variants"].value and settings.startup["uranium-drill-2"].value then
+    local recipe = data.raw["recipe"]["vtk-deepcore-mining-moho"]
+    if recipe and recipe.ingredients then
+        for i, ingredient in pairs(recipe.ingredients) do
+            if ingredient.name == "electric-mining-drill" then
+                recipe.ingredients[i] = {type="item", name="DTuranium-heavy-drill", amount=10}
+                break
+            end
+        end
+    end
+end
+
+if mods["vtk-deep-core-mining"] then
+    local drill = "DTimpact-borer"
+    if settings.startup["DDuranium-variants"].value and settings.startup["uranium-drill-3"].value then
+        drill = "DTuranium-impact-borer"
+    end
+
+    local recipe = data.raw["recipe"]["vtk-deepcore-mining-drill"]
+    if recipe and recipe.ingredients then
+        for i, ingredient in pairs(recipe.ingredients) do
+            if ingredient.name == "electric-mining-drill" or ingredient.name == "big-mining-drill" then
+                recipe.ingredients[i] = {type="item", name=drill, amount=10}
+                break
+            end
+        end
+    end
+end
+if mods["space-age"] and mods["vtk-deep-core-mining"] and settings.startup["DDuranium-variants"].value and settings.startup["uranium-big-drill"].value then
+    local recipe = data.raw["recipe"]["vtk-deepcore-mining-drill-advanced"]
+    if recipe and recipe.ingredients then
+        for i, ingredient in pairs(recipe.ingredients) do
+            if ingredient.name == "big-mining-drill" then
+                recipe.ingredients[i] = {type="item", name="DTuranium-big-mining-drill", amount=ingredient.amount}
+                break
+            end
+        end
+    end
+end
+if mods["vtk-deep-core-mining"] and not mods["space-age"] then
+    local drill = "DTimpact-borer"
+    if settings.startup["DDuranium-variants"].value and settings.startup["uranium-drill-3"].value then
+        drill = "DTuranium-impact-borer"
+    end
+
+    local recipe = data.raw["recipe"]["vtk-deepcore-mining-drill-advanced"]
+    if recipe and recipe.ingredients then
+        for i, ingredient in pairs(recipe.ingredients) do
+            if ingredient.name == "electric-mining-drill" then
+                recipe.ingredients[i] = {type="item", name=drill, amount=30}
+                break
+            end
+        end
+    end
+end
+
+if mods["dredgeworks"] then 
+    require ("__drilltiers__.prototypes.dredgeworks") 
+
+--Dredgeworks alt recipes--
+
+if settings.startup["DTmodified-seafloor"].value then
+        data.raw["recipe"]["DTseafloor-heavy-drill"].ingredients ={
+            {type = "item", name = "plastic-bar", amount = 10},
+            {type = "item", name = "DTheavy-drill", amount = 1},
+            {type = "item", name = "pipe", amount = 10},
+            {type = "item", name = "pump", amount = 2}
+        }
+
+        data.raw["recipe"]["DTseafloor-impact-borer"].ingredients ={
+            {type = "item", name = "plastic-bar", amount = 10},
+            {type = "item", name = "DTimpact-borer", amount = 1},
+            {type = "item", name = "pipe", amount = 10},
+            {type = "item", name = "pump", amount = 2}
+        }
+    if mods["space-age"] then
+        data.raw["recipe"]["DTseafloor-bigdrill"].ingredients ={
+            {type = "item", name = "plastic-bar", amount = 20},
+            {type = "item", name = "big-mining-drill", amount = 1},
+            {type = "item", name = "pipe", amount = 20},
+            {type = "item", name = "pump", amount = 5},
+            {type = "item", name = "barrel", amount = 10}
+        }
+    end
+
+    if settings.startup["DDuranium-variants"].value and settings.startup["uranium-drill-1"].value then
+        data.raw["recipe"]["DTseafloor-uranium-CSM"].ingredients ={
+            {type = "item", name = "plastic-bar", amount = 10},
+            {type = "item", name = "DTuranium-continuous-surface-miner", amount = 1},
+            {type = "item", name = "pipe", amount = 10},
+            {type = "item", name = "pump", amount = 2}
+        }
+    end
+    if settings.startup["DDuranium-variants"].value and settings.startup["uranium-drill-2"].value then
+        if data.raw["recipe"]["DTseafloor-uranium-heavy-drill"] then
+            data.raw["recipe"]["DTseafloor-uranium-heavy-drill"].ingredients ={
+                {type = "item", name = "plastic-bar", amount = 10},
+                {type = "item", name = "DTuranium-heavy-drill", amount = 1},
+                {type = "item", name = "pipe", amount = 10},
+                {type = "item", name = "pump", amount = 2}
+            }
+        end
+    end
+    if settings.startup["DDuranium-variants"].value and settings.startup["uranium-drill-3"].value then
+        if data.raw["recipe"]["DTseafloor-uranium-impact-borer"] then
+            data.raw["recipe"]["DTseafloor-uranium-impact-borer"].ingredients ={
+                {type = "item", name = "plastic-bar", amount = 10},
+                {type = "item", name = "DTuranium-impact-borer", amount = 1},
+                {type = "item", name = "pipe", amount = 10},
+                {type = "item", name = "pump", amount = 2}
+            }
+        end
+    end
+    if settings.startup["DDuranium-variants"].value and settings.startup["uranium-big-drill"].value then
+        if data.raw["recipe"]["DTseafloor-uranium-bigdrill"] then
+            data.raw["recipe"]["DTseafloor-uranium-bigdrill"].ingredients ={
+                {type = "item", name = "plastic-bar", amount = 20},
+                {type = "item", name = "DTuranium-big-mining-drill", amount = 1},
+                {type = "item", name = "pipe", amount = 20},
+                {type = "item", name = "pump", amount = 5},
+                {type = "item", name = "barrel", amount = 10}
+            }
+            end
+        end
     end
 end

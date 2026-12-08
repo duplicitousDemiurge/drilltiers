@@ -1,43 +1,50 @@
+Version: 1.1.0
+Date: 2026.12.8
+  bugfixes:
+    - Moved all recipes to data.lua so that recycling recipe generations in base's data-updates properly generates recycling recipes
+    - Reconfigured a few conditionals in data.lua that I missed to ensure the game loads without Space Age even if other mods ARE present
+    - Rewrote vtk's deep core mining recipes to more fluidly adapt to installed mods, whether or not certain drills are enabled, and to properly generate recycling recipes
+    - Conditionalized uranium variants' next_upgrade so that the game doesn't fail to load if you have a lower tier drill enabled but disabled its next upgrade
+---------------------------------------------------------------------------------------------------
 Version: 1.0.9
 Date: 2026.12.5
-bugfixes:
-  - Uranium Cladding previously targeted Mining Productivity 3 as a prerequisite. I was off one level by where this transitioned to an infinite technology, and as such the prerequisite can never actually be researched. Prerequisite now targets Mining Productivity 2 and unlocks as expected.
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  bugfixes:
+    - Uranium Cladding previously targeted Mining Productivity 3 as a prerequisite. I was off one level by where this transitioned to an infinite technology, and as such the prerequisite can never actually be researched. Prerequisite now targets Mining Productivity 2 and unlocks as expected.
+---------------------------------------------------------------------------------------------------
 Version: 1.0.8
 Date: 2026.11.26
-bugfixes:
-  - Seafloor variants now excluded from planetslib digger generation, which should exclude seafloor variants from things like Muluna or Maraxsis digger generation.
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  bugfixes:
+    - Seafloor variants now excluded from planetslib digger generation, which should exclude seafloor variants from things like Muluna or Maraxsis digger generation.
+---------------------------------------------------------------------------------------------------
 Version: 1.0.7
 Date: 2026.11.18
-bugfixes:
-  - Forgot to add bzcarbon to optional dependencies
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  bugfixes:
+    - Forgot to add bzcarbon to optional dependencies
+---------------------------------------------------------------------------------------------------
 Version: 1.0.6
 Date: 2026.11.18
-Features:
-  - Fully integrated with Dredgeworks. With that mod installed you'll now have seafloor variants of all drill tiers except the burner. Including uranium variants, works with the toggles in settings.
-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-Version: 1.0.5
+  Features:
+    - Fully integrated with Dredgeworks. With that mod installed you'll now have seafloor variants of all drill tiers except the burner. Including uranium variants, works with the toggles in settings.
+---------------------------------------------------------------------------------------------------
 Date: 2026.10.29
-Bugixes:
-  - Made the uranium variants standalone. I got lost in the sauce making this based off my load order and forgot u-238 is just a vanilla item lol
+  Bugixes:
+    - Made the uranium variants standalone. I got lost in the sauce making this based off my load order and forgot u-238 is just a vanilla item lol
 ---------------------------------------------------------------------------------------------------
 Version: 1.0.4
 Date: 2026.10.28
-Features:
-  - Updated for Factorio version 2.1
+  Features:
+    - Updated for Factorio version 2.1
 ---------------------------------------------------------------------------------------------------
 Version: 1.0.2
 Date: 2026-10-4
-Bugfixes:
-	- Conditionalized settings properly so it works without Schall's Alien Tech
+  Bugfixes:
+	  - Conditionalized settings properly so it works without Schall's Alien Tech
 ---------------------------------------------------------------------------------------------------
 Version: 1.0.1
 Date: 2026-07-24
-Bugfixes:
-  - Conditionalized a few big drill functions in final fixes so that the mod doesn't fail to load without Space Age
+  Bugfixes:
+    - Conditionalized a few big drill functions in final fixes so that the mod doesn't fail to load without Space Age
 ---------------------------------------------------------------------------------------------------
 Version: 1.0.0
-Info:
-  - Initial release of the mod.
+  Info:
+    - Initial release of the mod.

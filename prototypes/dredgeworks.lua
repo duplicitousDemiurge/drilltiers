@@ -2,22 +2,6 @@
 local doop = require("prototypes.animfunctions")
 
 --mk1 seafloor drill--
-if data.raw["recipe"]["seafloor-drill"] then
-    data.raw["recipe"]["seafloor-drill"].icon = path.."/graphics/icon/dredgeworks/electric-mining-drill1.png"
-
-    if settings.startup["DTmodified-seafloor"].value then
-        data.raw["recipe"]["seafloor-drill"].ingredients ={
-            {type = "item", name = "plastic-bar", amount = 6},
-            {type = "item", name = "electric-mining-drill", amount = 1},
-            {type = "item", name = "pipe", amount = 5},
-            {type = "item", name = "pump", amount = 1}
-        }
-    end
-end
-
-if data.raw["item"]["seafloor-drill"] then
-    data.raw["item"]["seafloor-drill"].icon = path.."/graphics/icon/dredgeworks/electric-mining-drill1.png"
-end
 if data.raw["mining-drill"]["seafloor-drill"] then
     local wetworks1 = data.raw["mining-drill"]["seafloor-drill"]
     wetworks1.corpse = "medium-remnants"
@@ -238,7 +222,7 @@ if settings.startup["DDuranium-variants"].value then
         local radworks1 = table.deepcopy(data.raw["mining-drill"]["DTuranium-continuous-surface-miner"])
             radworks1.name = "DTseafloor-uranium-CSM"
             radworks1.minable.result = "DTseafloor-uranium-CSM"
-            radworks1.next_upgrade = "DTseafloor-uranium-heavy-drill"
+            if settings.startup["DDuranium-variants"].value and settings.startup["uranium-drill-2"].value then radworks1.next_upgrade = "DTseafloor-uranium-heavy-drill" else radworks1.next_upgrade = nil end
             radworks1.icon = path.."/graphics/icon/dredgeworks/electric-mining-drill1-uranium.png"
             radworks1.collision_mask = {layers = {ground_tile=true,object = true}}
             radworks1.fast_replaceable_group = "DT-seafloor-drills"
@@ -276,7 +260,7 @@ if settings.startup["DDuranium-variants"].value then
         }
         })
     local radworks2 = table.deepcopy(data.raw["mining-drill"]["DTuranium-heavy-drill"])
-        radworks2.next_upgrade = "DTseafloor-uranium-impact-borer"
+        if settings.startup["DDuranium-variants"].value and settings.startup["uranium-drill-3"].value then radworks2.next_upgrade = "DTseafloor-uranium-impact-borer" else radworks2.next_upgrade = nil end
         radworks2.name = "DTseafloor-uranium-heavy-drill"
         radworks2.icon = path.."/graphics/icon/dredgeworks/electric-mining-drill2-uranium.png"
         radworks2.minable.result = "DTseafloor-uranium-heavy-drill"
